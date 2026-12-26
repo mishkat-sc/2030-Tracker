@@ -56983,10 +56983,10 @@ const kidFan=r=>kidTurb(r,true);
 gP.innerHTML=D.slice().sort((a,b)=>b.cap-a.cap).map(d=>{const r=rad(d);return `<g class="pin ${d.t} ${d.s}" data-i="${d.i}" transform="translate(${d.x.toFixed(1)},${d.y.toFixed(1)})" tabindex="0" role="button"><g class="s"><circle class="hit" r="34" fill="transparent"/><circle class="b" r="${r.toFixed(1)}"/>${r>11?`<path class="g" d="${d.t==='S'?sun:fan}" transform="scale(${(r*.62).toFixed(1)})"/>${d.t==='S'?`<circle class="g" r="${(r*.22).toFixed(1)}"/>`:''}`:''}${d.t==='S'?kidSun(kidR(d)):kidTurb(kidR(d)*1.15,d.s==='I')}</g></g>`}).join('');
 const pins=new Map($$('.pin').map(p=>[+p.dataset.i,p]));
 const FULL={x:0,y:0,w:988,h:828};let vb={...FULL},anim=null;
-const setVB=v=>{vb=v;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);const z=Math.max(FULL.w/v.w,.8);if(z!==setVB._z){setVB._z=z;svg.style.setProperty('--z',z)}const sc=`scale(${(1/Math.pow(z,.75)).toFixed(3)})`;if(sc!==setVB._s){setVB._s=sc;pins.forEach(p=>p.firstChild.setAttribute('transform',sc))}};
+const setVB=(v,moving)=>{vb=v;svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);let z=Math.max(FULL.w/v.w,.8);if(moving)z=Math.pow(1.04,Math.round(Math.log(z)/Math.log(1.04)));if(z!==setVB._z){setVB._z=z;svg.style.setProperty('--z',z)}const sc=`scale(${(1/Math.pow(z,.75)).toFixed(3)})`;if(sc!==setVB._s){setVB._s=sc;pins.forEach(p=>p.firstChild.setAttribute('transform',sc))}};
 function fitAspect(v){const r=svg.clientWidth/Math.max(1,svg.clientHeight),a=v.w/v.h;if(a<r){const w=v.h*r;return {x:v.x-(w-v.w)/2,y:v.y,w,h:v.h}}const h=v.w/r;return {x:v.x,y:v.y-(h-v.h)/2,w:v.w,h}}
 function clampVB(v){const minW=110,maxW=FULL.w*2.6;if(v.w<minW){const s=minW/v.w;v={x:v.x+v.w/2-minW/2,y:v.y+v.h/2-v.h*s/2,w:minW,h:v.h*s}}if(v.w>maxW){const s=maxW/v.w;v={x:v.x+v.w/2-maxW/2,y:v.y+v.h/2-v.h*s/2,w:maxW,h:v.h*s}}v.x=Math.min(Math.max(v.x,-v.w*.6),FULL.w-v.w*.4);v.y=Math.min(Math.max(v.y,-v.h*.6),FULL.h-v.h*.3);return v}
-function fly(to,ms=650){cancelAnimationFrame(anim);const from={...vb};to=clampVB(fitAspect(to));if(RM.matches||ms===0){setVB(to);return}const t0=performance.now();const step=tt=>{let k=Math.min(1,(tt-t0)/ms);k=1-Math.pow(1-k,4);setVB({x:from.x+(to.x-from.x)*k,y:from.y+(to.y-from.y)*k,w:from.w+(to.w-from.w)*k,h:from.h+(to.h-from.h)*k});if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+function fly(to,ms=650){cancelAnimationFrame(anim);const from={...vb};to=clampVB(fitAspect(to));if(RM.matches||ms===0){setVB(to);return}const t0=performance.now();const step=tt=>{let k=Math.min(1,(tt-t0)/ms);k=1-Math.pow(1-k,4);setVB({x:from.x+(to.x-from.x)*k,y:from.y+(to.y-from.y)*k,w:from.w+(to.w-from.w)*k,h:from.h+(to.h-from.h)*k},k<1);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 const home=()=>{const r=svg.clientWidth/Math.max(1,svg.clientHeight);if(r<1){
  /* phones: a closer view, left-aligned on the Kingdom (the west has most stations), centred in the space above the sheet */
  let bb={x:28,y:22,width:935,height:790};try{const g=svg.querySelector('#regions').getBBox();if(g.width>100)bb=g}catch(_){}
@@ -57554,6 +57554,8 @@ const boxOf=(d,w=300)=>({x:(d.ox??d.x)-w/2,y:(d.oy??d.y)-w*.42,w,h:w*.84});
 const shrink=(b,k)=>({x:b.x+b.w*(1-k)/2,y:b.y+b.h*(1-k)/2,w:b.w*k,h:b.h*k});
 /* film music: Web Audio first (works in sandboxed frames, Safari and offline data), <audio> blob as fallback */
 const MUS='music.mp3';let cMusOn=true;
+/* both music files are fetched early (not played): the background music 2.5 s after the page starts, the film music after 9 s */
+setTimeout(()=>{try{if(!MUS.startsWith('data:'))musBytes().catch(()=>{})}catch(e){}},9000);
 const mus={ctx:null,gain:null,buf:null,src:null,el:null,t0:0,want:false,bytes:null};
 function musBytes(){if(mus.bytes)return Promise.resolve(mus.bytes);
   const p=MUS.startsWith('data:')?Promise.resolve().then(()=>{const b=atob(MUS.slice(MUS.indexOf(',')+1));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}):fetch(MUS).then(r=>r.arrayBuffer());
@@ -57793,10 +57795,11 @@ addEventListener('click',e=>{const b=e.target.closest('button,.chip,.hlb');if(!b
   setTimeout(()=>{if(lastSfx<t0)sfx.btn()},0)},true);
 
 /* ---------- background music: calm piano and strings, seamless loop ---------- */
-const BGM='bgm.mp3';
+const BGM='bgm.mp3';let bgBytes=null;const bgFetch=()=>bgBytes||(bgBytes=fetch(BGM).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{bgBytes=null;throw e}));
+setTimeout(()=>{bgFetch().catch(()=>{})},2500);
 const bg={buf:null,src:null,gain:null,want:false,duck:1,loading:null,vol:.29};
 function bgLoad(){if(bg.buf||bg.loading)return bg.loading;const c=buses();if(!c)return null;
-  const bytes=BGM.startsWith('data:')?Promise.resolve(Uint8Array.from(atob(BGM.slice(BGM.indexOf(',')+1)),ch=>ch.charCodeAt(0)).buffer):fetch(BGM).then(r=>r.arrayBuffer());
+  const bytes=BGM.startsWith('data:')?Promise.resolve(Uint8Array.from(atob(BGM.slice(BGM.indexOf(',')+1)),ch=>ch.charCodeAt(0)).buffer):bgFetch();
   bg.loading=bytes.then(ab=>new Promise((ok,no)=>c.decodeAudioData(ab,ok,no))).then(b=>{bg.buf=b;if(bg.want)bgPlay()}).catch(()=>{bg.loading=null});return bg.loading}
 function bgLevel(){return bg.want?bg.vol*bg.duck:0}
 function bgRamp(sec){const c=AC;if(!c||!bg.gain)return;const t=c.currentTime;bg.gain.gain.cancelScheduledValues(t);bg.gain.gain.setValueAtTime(bg.gain.gain.value,t);bg.gain.gain.linearRampToValueAtTime(bgLevel(),t+sec)}
