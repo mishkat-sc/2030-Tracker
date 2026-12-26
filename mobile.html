@@ -2052,7 +2052,7 @@ body.r19on>*:not(.run19){visibility:hidden!important}
 .r-toast i{width:22px;height:22px;display:grid;place-items:center;flex:none}.r-toast i svg{width:100%;height:100%}
 @media (max-width:520px){.r-toast{top:120px}}
 @media (min-width:761px){.geohud{inset-inline:auto;top:12px;bottom:auto;left:12px;right:auto}}
-</style>
+.rc-img{display:block;width:100%;height:100%;object-fit:cover}.arc-art .rc-img{height:auto;aspect-ratio:3/2;border-radius:8px;object-position:center 80%}.apc-art{overflow:hidden}.apc-art .rc-img{height:auto;min-height:62%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.akc.run{background:linear-gradient(rgb(10 13 22/.1),rgb(10 13 22/.1)),url(race/card.jpg) center/cover #0a0d16!important}html[dir=rtl] .akc.run{background:linear-gradient(rgb(10 13 22/.1),rgb(10 13 22/.1)),url(race/card-rtl.jpg) center/cover #0a0d16!important}</style>
 <script>/* three.js r170 (MIT) — bundled as a classic script */
 (function(){
 /**
@@ -57736,7 +57736,7 @@ document.body.insertAdjacentHTML('beforeend','<div class="vfilm" id="vfilm"><vid
 const vf=$('#vfilm'),vv=$('#vfV');let vfRAF=0;
 function filmTick(){if(!cineOn)return;$('#vfProg').style.width=(vv.duration?vv.currentTime/vv.duration*100:0)+'%';vfRAF=requestAnimationFrame(filmTick)}
 function filmStart(){if(cineOn)return;cineOn=true;sesMark('cine');select(null);if(st.region)setRegion(null);stopPlay();try{musKill()}catch(e){}
-  vv.src=st.lang==='ar'?'film_ar.mp4':'film_en.mp4';vv.muted=false;$('#vfSkip').textContent=t('cineSkip');vf.classList.add('on');
+  vv.src=st.lang==='ar'?'film_ar_m.mp4':'film_en_m.mp4';vv.muted=false;$('#vfSkip').textContent=t('cineSkip');vf.classList.add('on');
   const p=vv.play();if(p&&p.catch)p.catch(()=>{vv.muted=true;vv.play().catch(()=>{})});filmTick()}
 function filmEnd(){if(!cineOn)return;cineOn=false;cancelAnimationFrame(vfRAF);vv.pause();vf.classList.remove('on');vv.removeAttribute('src');vv.load();
   requestAnimationFrame(()=>{setVB(fitAspect(home()));fly(home(),0)});if(!MOB){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}}
@@ -58926,7 +58926,7 @@ if(anchor)anchor.insertAdjacentHTML('afterend',`<button class="ib arcbtn arc2" i
 document.body.insertAdjacentHTML('beforeend',`<div class="arc" id="arc" hidden><div class="arc-in" role="dialog" aria-modal="true" aria-labelledby="arcH">
  <button type="button" class="arc-x" id="arcX">✕</button><h2 id="arcH"></h2><p id="arcSub"></p>
  <div class="arc-cards"><button type="button" class="arc-card geo" id="arcGeo"><span class="arc-art">${geoArt()}</span><b></b><small></small></button>
- <button type="button" class="arc-card run" id="arcRun"><span class="arc-art">${runArt()}</span><b></b><small></small></button></div></div></div>`);
+ <button type="button" class="arc-card run" id="arcRun"><span class="arc-art"><img class="rc-img" src="race/card.jpg" alt="" decoding="async"></span><b></b><small></small></button></div></div></div>`);
 function geoArt(){return `<svg viewBox="0 0 120 80"><path d="M14 22 L46 10 L78 18 L104 14 L110 44 L92 70 L40 72 L18 52Z" fill="rgb(79 195 255/.14)" stroke="#4FC3FF" stroke-width="1.6"/><g transform="translate(58 38)"><path d="M0 0 C-7 -8 -7 -17 0 -17 C7 -17 7 -8 0 0Z" fill="#F7A83A"/><circle cy="-11" r="2.6" fill="#0b1620"/></g><g transform="translate(80 50)"><path d="M0 0 C-6 -7 -6 -14 0 -14 C6 -14 6 -7 0 0Z" fill="#5BD6A0"/></g><circle cx="66" cy="44" r="9" fill="none" stroke="#FFD27A" stroke-dasharray="3 3"/></svg>`}
 function runArt(){return `<svg viewBox="0 0 120 80"><path d="M10 74 L50 30 L70 30 L110 74Z" fill="rgb(247 168 58/.12)"/><path d="M50 30 L30 74M60 30 V74M70 30 L90 74" stroke="rgb(255 255 255/.25)" stroke-dasharray="4 4"/><circle cx="44" cy="50" r="8" fill="#F7A83A"/><circle cx="44" cy="50" r="13" fill="none" stroke="#F7A83A" stroke-opacity=".4"/><circle cx="78" cy="46" r="8" fill="#4FC3FF"/><path d="M70 46 a8 8 0 0 1 16 0" fill="none" stroke="#9be3ff" stroke-width="2"/></svg>`}
 const arc=document.getElementById('arc');
@@ -59422,7 +59422,7 @@ function render(){const kid=!!st.kids;arc.classList.toggle('kid',kid);arc.classL
  const sub=document.getElementById('arcSub');if(sub)sub.textContent=kid?L('kSub'):__L18('arcSub');
  if(!kid){wrap.innerHTML=`<div class="apc-row">
   <button type="button" class="apc geo" data-go="geo"><span class="apc-art">${geoPoster()}</span><span class="apc-scrim"></span><span class="apc-txt"><span class="apc-chips"><span>${L('c1')}</span><span>${L('c2')}</span></span><b>${__L18('geoT')}</b><small>${__L18('geoD')}</small><span class="apc-go"><i>${PLAY}</i>${L('goG')}</span></span></button>
-  <button type="button" class="apc run" data-go="run"><span class="apc-art">${road(560,620)}</span><span class="apc-scrim"></span><span class="apc-txt"><span class="apc-chips"><span>${L('c3')}</span><span>${L('c4',nf(120000,0))}</span></span><b>${__L18('runT')}</b><small>${__L18('runD')}</small><span class="apc-go"><i>${PLAY}</i>${L('goR')}</span></span></button></div>`}
+  <button type="button" class="apc run" data-go="run"><span class="apc-art"><img class="rc-img" src="race/card.jpg" alt="" decoding="async"></span><span class="apc-scrim"></span><span class="apc-txt"><span class="apc-chips"><span>${L('c3')}</span><span>${L('c4',nf(120000,0))}</span></span><b>${__L18('runT')}</b><small>${__L18('runD')}</small><span class="apc-go"><i>${PLAY}</i>${L('goR')}</span></span></button></div>`}
  else{wrap.innerHTML=`<div class="akc-row">
   <button type="button" class="akc geo" data-go="geo"><img class="akch a" src="${CHI('nura','point')}" alt=""><img class="akch b" src="${CHI('sami','think')}" alt="">${geoKid()}
    <span class="akc-foot"><b>${__L18('geoT')}</b><small>${L('kGeo')}</small><span class="akc-play">${PLAY}${L('play')}</span></span></button>
@@ -59586,5 +59586,7 @@ requestAnimationFrame(frame);
   clearTimeout(later);return _sa.apply(this,arguments)}}}catch(e){}
 })();
 </script>
+<script src="offline.js"></script>
+<script>/* a head start on the race while the visitor looks at the challenges */(function(){var a=document.getElementById("arc");if(!a)return;var go=function(){if(!a.hidden&&window.OfflineHelp)OfflineHelp.warm("race/")};new MutationObserver(go).observe(a,{attributes:true,attributeFilter:["hidden"]});go()})();</script>
 </body>
 </html>
