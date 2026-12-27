@@ -7,7 +7,8 @@
 <title>اكتشف مصادر الطاقة المتجددة في المملكة | مركز مشكاة التفاعلي</title>
 <script>
 /* One link for every device.
-   - Phones, tablets and computers open the visitor version (mobile.html).
+   - Phones and tablets open the phone version (mobile.html).
+   - Computers open the wide version (screen.html?desktop): the exhibit layout without its 90-second reset.
    - A large touch screen with no mouse opens the exhibit version (screen.html).
    - ?v=screen or ?v=mobile picks a version and this device remembers it; ?v=auto forgets the choice. */
 (function () {
@@ -21,11 +22,13 @@
   if (pick !== 'screen' && pick !== 'mobile') {
     var mn = Math.min(screen.width, screen.height), mx = Math.max(screen.width, screen.height);
     var touchOnly = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
-    var tablet = /iPad|iPhone|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    pick = touchOnly && !tablet && mn >= 700 && mx >= 1200 ? 'screen' : 'mobile';
+    var tablet = /iPad|iPhone|Android|Mobile|Harmony/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var pc = !tablet && innerWidth > 900;
+    pick = touchOnly && !tablet && mn >= 700 && mx >= 1200 ? 'screen' : pc ? 'desktop' : 'mobile';
   }
   q.delete('v');
   var rest = q.toString();
+  if (pick === 'desktop') { pick = 'screen'; rest = 'desktop' + (rest ? '&' + rest : ''); }
   location.replace(pick + '.html' + (rest ? '?' + rest : '') + location.hash);
 })();
 </script>
@@ -36,6 +39,6 @@ a{color:#7fd3ff;margin:0 10px}
 </head>
 <body>
 <p>اكتشف مصادر الطاقة المتجددة في المملكة<br><br>
-<a href="mobile.html">الجوال والحاسوب</a><a href="screen.html">الشاشة الكبيرة</a></p>
+<a href="mobile.html">الجوال</a><a href="screen.html?desktop">الحاسوب</a><a href="screen.html">الشاشة الكبيرة</a></p>
 </body>
 </html>

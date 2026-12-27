@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark">
-<head><script>if(location.hash==="#mobile"||Math.min(screen.width,innerWidth)<=760&&(navigator.maxTouchPoints>0||"ontouchstart" in window)&&!/[?&]desktop/.test(location.search))location.replace("mobile.html"+location.search)</script><script src="config.js"></script>
+<head><script>/* ?desktop = the computer version: this same layout without the exhibit screen's 90-second reset, offline saving and on-screen keyboard. A phone or tablet that opens it, or a small touch window, gets mobile.html */
+(function(){var ph=/iPad|iPhone|Android|Mobile|Harmony/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),pc=!ph;window.PCV=/[?&]desktop\b/.test(location.search);
+if(location.hash==='#mobile'||(PCV?!pc:Math.min(screen.width,innerWidth)<=760&&(navigator.maxTouchPoints>0||'ontouchstart' in window))){var q=new URLSearchParams(location.search);q.delete('desktop');q=q.toString();location.replace('mobile.html'+(q?'?'+q:'')+(location.hash==='#mobile'?'':location.hash))}})()</script><script src="config.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مُتتبع الطاقة المتجددة · شاشة العرض</title>
+<script>if(PCV){document.title='مُتتبع الطاقة المتجددة';document.documentElement.classList.add('pcv')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
@@ -1998,7 +2001,12 @@ body.r19on>*:not(.run19){visibility:hidden!important}
 .r-toast i{width:22px;height:22px;display:grid;place-items:center;flex:none}.r-toast i svg{width:100%;height:100%}
 @media (max-width:520px){.r-toast{top:120px}}
 @media (min-width:761px){.geohud{inset-inline:auto;top:12px;bottom:auto;left:12px;right:auto}}
-.rc-img{display:block;width:100%;height:100%;object-fit:cover}.arc-art .rc-img{height:auto;aspect-ratio:3/2;border-radius:8px;object-position:center 80%}.apc-art{overflow:hidden}.apc-art .rc-img{height:auto;min-height:62%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.akc.run{background:linear-gradient(rgb(10 13 22/.1),rgb(10 13 22/.1)),url(race/card.jpg) center/cover #0a0d16!important}html[dir=rtl] .akc.run{background:linear-gradient(rgb(10 13 22/.1),rgb(10 13 22/.1)),url(race/card-rtl.jpg) center/cover #0a0d16!important}</style>
+.rc-img{display:block;width:100%;height:100%;object-fit:cover}.arc-art .rc-img{height:auto;aspect-ratio:3/2;border-radius:8px;object-position:center 80%}.apc-art{overflow:hidden}.apc-art .rc-img{height:auto;min-height:62%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}.akc.run{background:linear-gradient(rgb(10 13 22/.1),rgb(10 13 22/.1)),url(race/card.jpg) center/cover #0a0d16!important}html[dir=rtl] .akc.run{background:linear-gradient(rgb(10 13 22/.1),rgb(10 13 22/.1)),url(race/card-rtl.jpg) center/cover #0a0d16!important}
+/* ===== computer version (?desktop): small laptop windows keep the panel beside the map ===== */
+@media (max-width:1100px){html.pcv,html.pcv body{height:100%;overflow:hidden}html.pcv main{height:calc(100vh - 65px)}html.pcv body:not(.pcol) .hero{grid-template-columns:clamp(250px,30vw,320px) minmax(0,1fr)!important}html.pcv .hero{height:100%}html.pcv .hero>.panel{order:0}html.pcv .hero>.mapbox{order:0;height:100%}}
+@media (max-width:1000px){html.pcv .bname{display:none}html.pcv .tools{gap:6px}html.pcv .ib:not(.arcbtn){width:44px;height:44px}}
+@media (max-width:860px){html.pcv .cinebtn span{display:none}}
+</style>
 <script>/* three.js r170 (MIT) — bundled as a classic script */
 (function(){
 /**
@@ -56834,7 +56842,7 @@ free:'الآن دورك أنت! من بين الـ 56 مشروعًا، أي مد
 kRegion:(r,s,w)=>{const S=s===1?'<b>محطة شمسية واحدة</b>':s===2?'<b>محطتان شمسيتان</b>':s>10?`<b>${s}</b> محطة شمسية`:`<b>${s}</b> محطات شمسية`,W=w===1?'<b>مزرعة رياح واحدة</b>':w===2?'<b>مزرعتا رياح</b>':w>10?`<b>${w}</b> مزرعة رياح`:`<b>${w}</b> مزارع رياح`;return `وصلنا إلى <b>${r}</b>! هنا ${[s?S:'',w?W:''].filter(Boolean).join(' و')}. المس واحدة منها لنتعرّف عليها!`},
 kProj:(n,t,h,r,st)=>`هذه <b>${n}</b>! ${t==='S'?'محطة شمسية تصنع الكهرباء من ضوء الشمس.':'مزرعة رياح، مراوحها الكبيرة تدور مع الهواء وتصنع الكهرباء.'} ${h}، وهي في منطقة <b>${r}</b>. ${st}`,
 kStI:'وهي تعمل الآن!',kStU:(y)=>`العمّال يبنونها الآن، وستبدأ العمل في <b>${y}</b>.`,kStT:(y)=>`ما زالت فكرة على الورق، وسيبدأ تشغيلها في <b>${y}</b> تقريبًا.`,
-noVoice:'لا يوجد صوت عربي على هذا الجهاز، فاقرأ الكلام في الفقاعة.',credBtn:'الحقوق والمصادر · البيانات من كابسارك',touch:'المس الشاشة لتبدأ الاستكشاف',hl:[['أكبر محطة تعمل الآن','big'],['أول محطة شمسية','first'],['أول مزرعة رياح','wind'],['أرخص كهرباء','cheap']],
+noVoice:'لا يوجد صوت عربي على هذا الجهاز، فاقرأ الكلام في الفقاعة.',credBtn:'الحقوق والمصادر · البيانات من كابسارك',touch:PCV?'اضغط لتبدأ الاستكشاف':'المس الشاشة لتبدأ الاستكشاف',hl:[['أكبر محطة تعمل الآن','big'],['أول محطة شمسية','first'],['أول مزرعة رياح','wind'],['أرخص كهرباء','cheap']],
 srcBody:`<p>استخدمنا ما أعلنته الجهات الرسمية السعودية عن مشاريع فعلية، ثم طبّقنا النسبة نفسها على القدرة المعروضة:</p><ul><li>صندوق الاستثمارات العامة: محطة سدير بقدرة 1500 ميجاواط تلبي احتياجات 185 ألف وحدة سكنية، وتخفض الانبعاثات 2.9 مليون طن سنويًا. <a href="https://www.pif.gov.sa/ar/news-and-insights/press-releases/2021/solar-pv-project/">المصدر</a></li><li>وزارة الطاقة: مشروعًا الرس وسعد بقدرة 1000 ميجاواط يكفيان لأكثر من 180 ألف منزل، ويجنّبان أكثر من 1.75 مليون طن من الانبعاثات سنويًا. <a href="https://www.argaam.com/en/article/articledetail/id/1541032">المصدر</a></li><li>وزارة الطاقة: محطة الحناكية 1 بقدرة 1100 ميجاواط تكفي لنحو 190 ألف منزل سنويًا. <a href="https://sabq.org/article/qsqm4s4">المصدر</a></li></ul><p>لذلك نعرض نطاقًا: من 123 ألف منزل لكل جيجاواط (نسبة سدير) إلى 180 ألفًا (نسبة الرس وسعد). هذه النسب أُعلنت لمحطات شمسية، وإنتاج الرياح يختلف، فالأرقام تقريبية للتوضيح.</p>`,
 tour:[['أهلًا بك في المتتبع','هذه خريطة كل مشاريع الطاقة الشمسية وطاقة الرياح في المملكة. الدوائر البرتقالية محطات شمسية، والزرقاء مزارع رياح، وحجم الدائرة يدل على قدرتها.'],['المس أي دائرة','تظهر بطاقة المشروع: قدرته، ومنطقته، ومطوّره، ومتى يبدأ التشغيل. اسحب الخريطة للتحريك وقرّب بإصبعين.'],['أدر آلة الزمن','أدر القرص أسفل الخريطة أو اضغط التشغيل لترى المشاريع تُطرح وتبدأ العمل عامًا بعد عام من 2017 حتى 2029.'],['جرّب وضع الأطفال','زر وضع الأطفال في الأعلى يحوّل الخريطة إلى شموس مبتسمة ومراوح تدور وجمل قصيرة سهلة.']],
 gloss:[['المشاريع المطروحة','مشاريع دخلت مرحلة الشراء الرسمية بإصدار طلب تقديم العروض أو ما يعادله، وأصبحت مفتوحة للمنافسة بين المطوّرين المؤهلين ضمن أطر فنية وتنظيمية محددة. تمثل خطوة ملتزمة نحو التنفيذ، لكن لم تبدأ فيها أي أعمال تطوير فعلية كالتراخيص أو التمويل أو الإنشاء.'],['المشاريع قيد التطوير','مشاريع أُرسيت على مطوّر وتتقدم فعليًا نحو الإنجاز. تبدأ هذه المرحلة فور ترسية العقد وتشمل كل أعمال ما قبل التشغيل: التراخيص والإغلاق المالي والتصميم الهندسي التفصيلي وحتى الإنشاء الكامل، وتنتهي فقط عندما يدخل المشروع الخدمة بالكامل.'],['المشاريع المُنجزة','مشاريع اكتمل إنشاؤها وتشغيلها التجريبي بنجاح، وهي الآن تعمل وتولّد الكهرباء وتغذّي بها الشبكة. تمثل القدرة المتحققة فعليًا في محفظة الطاقة المتجددة.'],['سنة الطرح','السنة التي طُرح فيها المشروع رسميًا للمنافسة عبر طلب تقديم العروض أو آلية مشابهة، وهي بداية دخوله مرحلة الشراء وإشارة إلى عزم الجهة المشترية على المضي فيه.'],['سنة التشغيل المتوقعة','السنة التي يُتوقع أن يكتمل فيها إنشاء المشروع واختباره ودخوله الخدمة وبدء توليد الكهرباء للشبكة. وهي تقدير مبني على الجداول الزمنية الحالية وقد تتغير بحسب التراخيص أو التمويل أو سير الإنشاء.'],['تكلفة الطاقة المستوية (ريال لكل كيلوواط ساعة)','متوسط تكلفة توليد كيلوواط ساعة واحد من الكهرباء على مدى العمر التشغيلي الكامل للمشروع، مقدّرة بالسنت الأمريكي.'],['رقم الجولة','المجموعة التي طُرح ضمنها المشروع من قِبل الشركة السعودية لشراء الطاقة (المشتري الرئيس)، إذ تطرح الشركة مشاريع الطاقة المتجددة في مجموعات تُسمى «جولات» تضم عادة من 3 إلى 7 مشاريع. أما المشاريع التي يطوّرها صندوق الاستثمارات العامة مباشرة فلا تمر بعملية طرح الشركة، ولذلك ليس لها رقم جولة.']],
@@ -56873,7 +56881,7 @@ free:'Now it is your turn! Out of all 56 projects, which city or project would y
 kRegion:(r,s,w)=>`We are in <b>${r}</b>! Here there ${s+w===1?'is':'are'} ${[s?`<b>${s}</b> solar plant${s>1?'s':''}`:'',w?`<b>${w}</b> wind farm${w>1?'s':''}`:''].filter(Boolean).join(' and ')}. Touch one to meet it!`,
 kProj:(n,t,h,r,st)=>`This is <b>${n}</b>! ${t==='S'?'A solar plant that makes electricity from sunlight.':'A wind farm whose big fans spin in the wind to make electricity.'} ${h}, and it is in <b>${r}</b>. ${st}`,
 kStI:'It is working right now!',kStU:(y)=>`Workers are building it, and it will start in <b>${y}</b>.`,kStT:(y)=>`It is still an idea on paper and should start around <b>${y}</b>.`,
-noVoice:'This device has no voice for this language, so read the words in the bubble.',credBtn:'Rights and sources · data from KAPSARC',touch:'Touch the screen to start exploring',hl:[['Largest plant running now','big'],['First solar plant','first'],['First wind farm','wind'],['Cheapest electricity','cheap']],
+noVoice:'This device has no voice for this language, so read the words in the bubble.',credBtn:'Rights and sources · data from KAPSARC',touch:PCV?'Click to start exploring':'Touch the screen to start exploring',hl:[['Largest plant running now','big'],['First solar plant','first'],['First wind farm','wind'],['Cheapest electricity','cheap']],
 srcBody:`<p>We used what Saudi official bodies announced for real projects, then applied the same ratio to the capacity shown:</p><ul><li>Public Investment Fund: the 1,500 MW Sudair plant meets the needs of 185,000 housing units and cuts emissions by 2.9 million tonnes a year. <a href="https://www.pif.gov.sa/ar/news-and-insights/press-releases/2021/solar-pv-project/">Source</a></li><li>Ministry of Energy: the 1,000 MW Ar Rass and Saad projects power more than 180,000 homes and avoid more than 1.75 million tonnes of emissions a year. <a href="https://www.argaam.com/en/article/articledetail/id/1541032">Source</a></li><li>Ministry of Energy: the 1,100 MW Al Henakiyah 1 plant supplies about 190,000 homes a year. <a href="https://sabq.org/article/qsqm4s4">Source</a></li></ul><p>So we show a range: from 123,000 homes per GW (the Sudair ratio) to 180,000 (the Ar Rass and Saad ratio). These ratios were announced for solar plants and wind output differs, so the figures are approximate and for illustration.</p>`,
 tour:[['Welcome to the tracker','This is a map of every solar and wind project in Saudi Arabia. Orange circles are solar plants, blue ones are wind farms, and circle size shows capacity.'],['Tap any circle','A project card opens: its capacity, region, developer and when it starts operating. Drag to move the map and pinch to zoom.'],['Turn the time machine','Turn the dial under the map or press play to watch projects get tendered and come online year by year, from 2017 to 2029.'],['Try kids mode','The kids mode button at the top turns the map into smiling suns, spinning fans and short, simple sentences.']],
 gloss:[['Tendered projects','Projects that have formally entered procurement through a request for proposals or similar, and are open to competitive bids from qualified developers. No physical development such as permitting, financing or construction has started yet.'],['Under development','Projects awarded to a developer and progressing toward completion: everything from permitting, financial close and engineering to construction, until the plant is fully operating.'],['Installed projects','Projects that are built, commissioned and operating, generating electricity for the grid. This is the capacity already realized.'],['Tendering year','The year a project was officially released for bidding, marking its entry into procurement.'],['Expected commissioning year','The year a project is expected to be fully built, tested and generating for the grid. It is an estimate and can change.'],['Levelized cost of energy (SAR per kWh)','The average cost of generating one kilowatt-hour over the full life of a project, in US cents.'],['Round number','The batch in which the Saudi Power Procurement Company (the Principal Buyer) tendered a project; rounds usually hold 3 to 7 projects. Projects developed directly by the Public Investment Fund do not go through these tenders, so they have no round number.']],
@@ -57172,7 +57180,7 @@ sb.onclick=()=>{st.sound=!st.sound;soundUI();if(st.sound)sfx.open()};soundUI();
 function openModal(m,focusEl){m.classList.add('on');m._ret=document.activeElement;(focusEl||m.querySelector('button,input'))?.focus();sfx.open()}
 function closeModal(m){m.classList.remove('on');m._ret?.focus()}
 $$('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal(m)});m.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal(m)})});
-const defaultUrl=()=>store.get('rt-qr')||(/^https?:/.test(location.protocol)?new URL('mobile.html',location.href).href:'https://sultanmuhanna98.github.io/2030-Tracker/mobile.html');
+const defaultUrl=()=>store.get('rt-qr')||(/^https?:/.test(location.protocol)?new URL('mobile.html',location.href).href:'https://mishkat-sc.github.io/2030-Tracker/mobile.html');
 function drawQR(u){try{$('#qrBox').innerHTML=qrSvg(u)}catch{$('#qrBox').innerHTML=`<p class="empty">${esc(u)}</p>`}$('#qrUrl').value=u}
 $('#qrBtn').onclick=()=>{drawQR(defaultUrl());openModal($('#qrModal'),$('#qrModal [data-close]'))};
 $('#qrSet').onclick=()=>{const u=$('#qrUrl').value.trim();if(!/^https?:\/\/\S+$/.test(u))return;store.set('rt-qr',u);drawQR(u)};
@@ -57189,7 +57197,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&st.sel!=null&&!document.quer
 
 /* ---------- kiosk: attract mode after idle ---------- */
 let idleT,attract=null;const idleTag=$('#idleTag');
-function wake(){$('#welcome').classList.remove('on');if(attract){clearInterval(attract);attract=null;idleTag.classList.remove('on')}clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}
+function wake(){$('#welcome').classList.remove('on');if(attract){clearInterval(attract);attract=null;idleTag.classList.remove('on')}clearTimeout(idleT);if(!PCV)idleT=setTimeout(startAttract,90000)}
 function startAttract(){$$('.modal.on').forEach(m=>m.classList.remove('on'));if(st.kids)$('#kidsBtn').click();if(st.lang!=='ar'){st.lang='ar';applyLang()}idleTag.classList.add('on');$('#welcome').classList.add('on');resetAll();fly(home());startPlay();let k=0;const order=D.slice().sort((a,b)=>b.cap-a.cap);setTimeout(()=>{if(!idleTag.classList.contains('on'))return;const hl=HL();attract=setInterval(()=>{const d=hl[k%hl.length];select(d.i,true);markHL(d.i);k++},7000)},18000)}
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(idleTag.classList.contains('on')){stopPlay();setYear(null);select(null);markHL(null);fly(home())}wake()},{passive:true,capture:true}));
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -57301,7 +57309,7 @@ Object.assign(DICT.ar,{
   trees:n=>`الانبعاثات التي تتجنّبها هذه المحطات كل سنة تعادل ما تمتصه نحو <b>${n}</b> شجرة خلال 10 سنوات.`,
   treesSGI:'مبادرة السعودية الخضراء تستهدف زراعة 10 مليارات شجرة في المملكة.',
   kTrees:n=>`هواء أنظف! الدخان الذي توفّره محطاتنا كل سنة يعادل ما تنظّفه <b>${n}</b> شجرة.`,
-  i2H:'مستعد تكتشف مصادر الطاقة المتجددة في المملكة؟',i2P:'شمس ورياح تصنع الكهرباء لملايين البيوت',i2Btn:'المس الشاشة للبدء',
+  i2H:'مستعد تكتشف مصادر الطاقة المتجددة في المملكة؟',i2P:'شمس ورياح تصنع الكهرباء لملايين البيوت',i2Btn:PCV?'اضغط للبدء':'المس الشاشة للبدء',
   cineBtn:'فيلم الطاقة · 95 ث',cineSkip:'تخطَّ',cineAgain:'ابدأ الاستكشاف',
   cs:[
     ['اكتشف مصادر الطاقة المتجددة في المملكة','قصة في 60 ثانية: من شمس الصحراء إلى هدف 2030'],
@@ -57345,7 +57353,7 @@ Object.assign(DICT.en,{
   trees:n=>`The emissions these plants avoid every year equal what about <b>${n}</b> trees absorb over 10 years.`,
   treesSGI:'The Saudi Green Initiative aims to plant 10 billion trees in the Kingdom.',
   kTrees:n=>`Cleaner air! The smoke our plants save every year equals what <b>${n}</b> trees clean.`,
-  i2H:'Ready to discover Saudi Arabia\'s renewable energy?',i2P:'Sun and wind making electricity for millions of homes',i2Btn:'Touch the screen to start',
+  i2H:'Ready to discover Saudi Arabia\'s renewable energy?',i2P:'Sun and wind making electricity for millions of homes',i2Btn:PCV?'Click to start':'Touch the screen to start',
   cineBtn:'Energy film · 95s',cineSkip:'Skip',cineAgain:'Start exploring',
   cs:[
     ['Discover renewable energy in the Kingdom','A 60-second story: from desert sunshine to the 2030 goal'],
@@ -57461,7 +57469,7 @@ addEventListener('resize',()=>{if(idle2.classList.contains('on'))iSize()});
 
 /* idle timer: replaces the old attract mode on the kiosk */
 let cineOn=false;
-startAttract=function(){if(cineOn||MOB){if(!MOB){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}return}
+startAttract=function(){if(cineOn||MOB){if(!MOB&&!PCV){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}return}
   sesEnd();$$('.modal.on').forEach(m=>m.classList.remove('on'));if(st.kids)$('#kidsBtn').click();if(st.lang!=='ar'){st.lang='ar';applyLang()}
   resetAll();select(null);fly(home(),0);idleShow()};
 
@@ -57544,7 +57552,7 @@ function cineStart(){if(cineOn)return;cineOn=true;sesMark('cine');select(null);i
 function cineEnd(){if(!cineOn)return;cineOn=false;cTimers.forEach(x=>{clearTimeout(x);cancelAnimationFrame(x)});cTimers=[];cancelAnimationFrame(cRAF);
   musStop();
   cine.classList.remove('on','dark','mid');['cEnd','cRing','cRoad','cSun','cWind'].forEach(i=>cShow(i,false));cNum(null);cUndraw();document.body.classList.remove('cinemode','cdraw','conly');setYear(null);
-  requestAnimationFrame(()=>{setVB(fitAspect(home()));fly(home(),0)});if(!MOB){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}}
+  requestAnimationFrame(()=>{setVB(fitAspect(home()));fly(home(),0)});if(!MOB&&!PCV){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}}
 $('#cineBtn').onclick=()=>{cineStart()};$('#cSkip').onclick=cineEnd;$('#cGo').onclick=cineEnd;
 addEventListener('keydown',e=>{if(cineOn&&e.key==='Escape')cineEnd()});
 
@@ -57637,7 +57645,7 @@ if(!MOB){let lp=0;const br=$('.brand');br.addEventListener('pointerdown',()=>{cl
   br.addEventListener('click',e=>{if(lp===-1)e.preventDefault()});addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&(e.key==='m'||e.key==='M'))admPin()})}
 
 applyLang();render();
-if(!MOB){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}
+if(!MOB&&!PCV){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}
 if(!/[?&]noidle/.test(location.search))idleShow();
 
 /* ---------- kids guide: compact + minimise ---------- */
@@ -57660,7 +57668,7 @@ function filmStart(){if(cineOn)return;cineOn=true;sesMark('cine');select(null);i
   vv.src=st.lang==='ar'?'film_ar.mp4':'film_en.mp4';vv.muted=false;$('#vfSkip').textContent=t('cineSkip');vf.classList.add('on');
   const p=vv.play();if(p&&p.catch)p.catch(()=>{vv.muted=true;vv.play().catch(()=>{})});filmTick()}
 function filmEnd(){if(!cineOn)return;cineOn=false;cancelAnimationFrame(vfRAF);vv.pause();vf.classList.remove('on');vv.removeAttribute('src');vv.load();
-  requestAnimationFrame(()=>{setVB(fitAspect(home()));fly(home(),0)});if(!MOB){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}}
+  requestAnimationFrame(()=>{setVB(fitAspect(home()));fly(home(),0)});if(!MOB&&!PCV){clearTimeout(idleT);idleT=setTimeout(startAttract,90000)}}
 vv.addEventListener('ended',filmEnd);$('#vfSkip').onclick=filmEnd;$('#cineBtn').onclick=filmStart;
 addEventListener('keydown',e=>{if(cineOn&&e.key==='Escape')filmEnd()});
 
@@ -58283,10 +58291,10 @@ function kbDraw(){$('#kb').innerHTML=KB[st.lang].map(r=>`<div class="kbr">${r.sp
 $('#kb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='del')mdName.value=mdName.value.slice(0,-1);else if(mdName.value.length<20)mdName.value+=(k===' '&&!mdName.value?'':k);try{sfx.tick()}catch(x){}};
 const dateTxt=()=>new Date().toLocaleDateString(AR9()?'ar-SA-u-nu-latn-ca-gregory':'en-GB',{day:'numeric',month:'long',year:'numeric'});
 function medalOpen(){$('#mdH').textContent=t('medalH');$('#mdSub').textContent=t('medalSub');mdName.placeholder=t('namePH');mdName.value='';$('#mdGo').textContent=t('makeB');$('#mdScan').textContent=t('scanT');$('#mdSave').textContent=t('saveB');$('#mdBack').textContent=t('againB');
-  mdName.readOnly=!MOB;kbDraw();$('#kb').hidden=MOB;MD.querySelector('.s1').hidden=false;MD.querySelector('.s2').hidden=true;MD.hidden=false;MD.classList.add('on');try{sfx.pop()}catch(e){}}
+  mdName.readOnly=!MOB&&!PCV;kbDraw();$('#kb').hidden=MOB||PCV;MD.querySelector('.s1').hidden=false;MD.querySelector('.s2').hidden=true;MD.hidden=false;MD.classList.add('on');try{sfx.pop()}catch(e){}}
 function medalMake(){const n=(mdName.value||'').trim().slice(0,20),cnt=(kz.seen||new Set()).size,dt=dateTxt(),cv=document.createElement('canvas');
   const go=()=>{drawSouvenir(cv,{name:n,count:cnt,date:dt,lang:st.lang,logo:lg9,nura:nu9,sami:sa9});const url=cv.toDataURL('image/png');$('#mdPic').src=url;$('#mdSave').href=url;
-    const base=/^https?:/.test(location.protocol)?new URL('souvenir.html',location.href).href:'https://sultanmuhanna98.github.io/2030-Tracker/souvenir.html';
+    const base=/^https?:/.test(location.protocol)?new URL('souvenir.html',location.href).href:'https://mishkat-sc.github.io/2030-Tracker/souvenir.html';
     const link=base+'?'+new URLSearchParams({n,c:cnt,l:st.lang,d:dt}).toString();$('#mdQr').innerHTML=qrSvg(link,'#0b2b4a');$('#mdQr').hidden=MOB;$('#mdScan').hidden=MOB;
     MD.querySelector('.s1').hidden=true;MD.querySelector('.s2').hidden=false;try{sesMark('medal')}catch(e){}};
   Promise.all([lg9,nu9,sa9].map(im=>im.complete?1:new Promise(r=>{im.onload=r;im.onerror=r;setTimeout(r,1500)}))).then(go)}
@@ -58304,7 +58312,7 @@ const QK='mk-visit-queue-v1',VER='V70';
 const qGet=()=>{try{return JSON.parse(localStorage.getItem(QK))||[]}catch(e){return []}};
 const qPut=a=>{try{localStorage.setItem(QK,JSON.stringify(a.slice(-800)))}catch(e){}};
 let V=null,flushing=false;
-function vNew(){V={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),dev:MOB?'phone':'screen',t0:Date.now(),last:Date.now(),lang0:st.lang,lang:st.lang,age:'',ageSw:0,touch:0,proj:{},reg:{},film:0,filmS:0,ask:0,dsn:0,medal:0,tm:0,col:0,thSw:0,arc:0,geoN:0,geoDone:0,geoP:0,geoBest:0,runN:0,runDone:0,run2:0,runCpu:0,winS:0,winW:0,winCpu:0,runSec:0,h2:0,haz:0,box:0,chain:0,tour:''}}
+function vNew(){V={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),dev:MOB||PCV?'phone':'screen',t0:Date.now(),last:Date.now(),lang0:st.lang,lang:st.lang,age:'',ageSw:0,touch:0,proj:{},reg:{},film:0,filmS:0,ask:0,dsn:0,medal:0,tm:0,col:0,thSw:0,arc:0,geoN:0,geoDone:0,geoP:0,geoBest:0,runN:0,runDone:0,run2:0,runCpu:0,winS:0,winW:0,winCpu:0,runSec:0,h2:0,haz:0,box:0,chain:0,tour:''}}
 function vEnd(how){if(!V)return;const v=V;V=null;if(v.touch<1&&!v.age)return;
   const names=Object.keys(v.proj).map(i=>{const d=D[+i];return d?d.ar:i});
   const rec={id:v.id,dev:v.dev,start:v.t0,end:v.last,min:Math.round((v.last-v.t0)/600)/100,lang:v.lang,langSw:v.lang!==v.lang0?1:0,age:v.age||'unknown',ageSw:v.ageSw,touch:v.touch,
@@ -58330,7 +58338,7 @@ document.addEventListener('click',e=>{if(!V)return;if(e.target.closest('#mdGo'))
 /* a visit ends at the 90-second reset (screen) or when the page is left (phone) */
 const _sa10=startAttract;startAttract=function(){vEnd('reset');_sa10()};
 addEventListener('pagehide',()=>vEnd('leave'));
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&MOB)vEnd('leave')});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&(MOB||PCV))vEnd('leave')});
 /* V70: challenges, the map game, the energy race and the quick tour */
 window.__vt=(ev,d={})=>{if(!V)return;V.last=Date.now();
   if(ev==='arc')V.arc++;
@@ -59508,7 +59516,7 @@ requestAnimationFrame(frame);
   clearTimeout(later);return _sa.apply(this,arguments)}}}catch(e){}
 })();
 </script>
-<script>/* this device is an exhibit screen: the one link keeps opening this version, also with no internet (?v=auto forgets) */try{if(!localStorage.getItem("rt-view"))localStorage.setItem("rt-view","screen")}catch(e){}</script>
-<script src="offline.js" data-kiosk></script>
+<script>/* this device is an exhibit screen: the one link keeps opening this version, also with no internet (?v=auto forgets) */try{if(!PCV&&!localStorage.getItem("rt-view"))localStorage.setItem("rt-view","screen")}catch(e){}</script>
+<script>/* only the exhibit screen saves the whole site; a computer keeps just what it opens */(function(){var s=document.createElement('script');s.src='offline.js';if(!PCV)s.setAttribute('data-kiosk','');document.body.appendChild(s)})()</script>
 </body>
 </html>

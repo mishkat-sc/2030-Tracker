@@ -3,19 +3,20 @@
 Mishkat Interactive Center's interactive map of the Kingdom's renewable energy projects, rebuilt in Arabic from KAPSARC's Saudi Renewables Tracker (rights to the data: KAPSARC).
 
 ## One link for every device
-https://sultanmuhanna98.github.io/2030-Tracker/
+https://mishkat-sc.github.io/2030-Tracker/
 
 It opens the right version by itself:
-- Phones, tablets and computers get the visitor version (`mobile.html`).
+- Phones and tablets get the phone version (`mobile.html`).
+- Computers get the wide version (`screen.html?desktop`): the exhibit layout without the 90-second reset, the offline saving and the on-screen keyboard. A computer that opens `mobile.html` directly is sent there too. A browser window 900 pixels wide or less gets the phone version.
 - A large touch screen with no mouse gets the exhibit version (`screen.html`).
-- To be certain on the exhibit screen, open it once as `https://sultanmuhanna98.github.io/2030-Tracker/?v=screen`. That device remembers the choice, even from the plain link. `?v=mobile` picks the visitor version, `?v=auto` forgets the choice.
+- To be certain on the exhibit screen, open it once as `https://mishkat-sc.github.io/2030-Tracker/?v=screen`. That device remembers the choice, even from the plain link. `?v=mobile` picks the phone version, `?v=auto` forgets the choice.
 
 ## Files
 | File | What it is |
 |---|---|
 | `index.html` | the one link: picks the version for the device |
-| `mobile.html` | the visitor version, for phones, tablets and computers |
-| `screen.html` | the exhibit screen version: idle reset after 90 seconds, touch-to-start screen, larger two-player layouts |
+| `mobile.html` | the visitor version for phones and tablets |
+| `screen.html` | the wide layout: with `?desktop` for computers, without it the exhibit screen version: idle reset after 90 seconds, touch-to-start screen, larger two-player layouts |
 | `race/` | the Sun and Wind Race, opened by the «سباق الطاقة» challenge |
 | `config.js` | the Google Sheet link for the visitor log (Apps Script web app, ends with `/exec`) |
 | `film_ar.mp4`, `film_en.mp4` | the short film for VIP visits, full HD (exhibit screen) |
@@ -25,7 +26,7 @@ It opens the right version by itself:
 | `souvenir.html` | the souvenir page a visitor opens from the QR code |
 
 ## Visitor data
-Each visit is sent to the Google Sheet in `config.js` when it ends (90-second reset on the exhibit screen, leaving the page on a phone). Rows wait on the device when there is no internet and go out later.
+Each visit is sent to the Google Sheet in `config.js` when it ends (90-second reset on the exhibit screen, leaving the page on a phone or computer). A computer is logged as `phone`, as before. Rows wait on the device when there is no internet and go out later.
 
 ## Offline on the exhibit screen
 The exhibit version remembers that its device is the exhibit screen, and saves the whole site on its device (about 67 MB) the first time it opens with internet. A small note in the corner shows the progress and then «جاهز للعمل دون إنترنت». After that the screen keeps working with no internet, the race and the film included; visits are kept on the device and sent to the sheet when the internet is back.

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark">
-<head><script src="config.js"></script>
+<head><script>/* a computer gets the wide layout, also from a direct link to this page; ?v=mobile keeps this one */
+(function(){var ph=/iPad|iPhone|Android|Mobile|Harmony/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),pc=!ph,v=new URLSearchParams(location.search).get('v'),sv=null;try{sv=localStorage.getItem('rt-view')}catch(e){}
+if(pc&&innerWidth>900&&v!=='mobile'&&(v||sv)!=='mobile'){var q=location.search.slice(1);location.replace('screen.html?desktop'+(q?'&'+q:'')+location.hash)}})()</script><script src="config.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -57230,7 +57232,7 @@ sb.onclick=()=>{st.sound=!st.sound;soundUI();if(st.sound)sfx.open()};soundUI();
 function openModal(m,focusEl){m.classList.add('on');m._ret=document.activeElement;(focusEl||m.querySelector('button,input'))?.focus();sfx.open()}
 function closeModal(m){m.classList.remove('on');m._ret?.focus()}
 $$('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal(m)});m.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal(m)})});
-const defaultUrl=()=>store.get('rt-qr')||(/^https?:/.test(location.protocol)?new URL('mobile.html',location.href).href:'https://sultanmuhanna98.github.io/2030-Tracker/mobile.html');
+const defaultUrl=()=>store.get('rt-qr')||(/^https?:/.test(location.protocol)?new URL('mobile.html',location.href).href:'https://mishkat-sc.github.io/2030-Tracker/mobile.html');
 function drawQR(u){try{$('#qrBox').innerHTML=qrSvg(u)}catch{$('#qrBox').innerHTML=`<p class="empty">${esc(u)}</p>`}$('#qrUrl').value=u}
 $('#qrBtn').onclick=()=>{drawQR(defaultUrl());openModal($('#qrModal'),$('#qrModal [data-close]'))};
 $('#qrSet').onclick=()=>{const u=$('#qrUrl').value.trim();if(!/^https?:\/\/\S+$/.test(u))return;store.set('rt-qr',u);drawQR(u)};
@@ -58367,7 +58369,7 @@ function medalOpen(){$('#mdH').textContent=t('medalH');$('#mdSub').textContent=t
   mdName.readOnly=!MOB;kbDraw();$('#kb').hidden=MOB;MD.querySelector('.s1').hidden=false;MD.querySelector('.s2').hidden=true;MD.hidden=false;MD.classList.add('on');try{sfx.pop()}catch(e){}}
 function medalMake(){const n=(mdName.value||'').trim().slice(0,20),cnt=(kz.seen||new Set()).size,dt=dateTxt(),cv=document.createElement('canvas');
   const go=()=>{drawSouvenir(cv,{name:n,count:cnt,date:dt,lang:st.lang,logo:lg9,nura:nu9,sami:sa9});const url=cv.toDataURL('image/png');$('#mdPic').src=url;$('#mdSave').href=url;
-    const base=/^https?:/.test(location.protocol)?new URL('souvenir.html',location.href).href:'https://sultanmuhanna98.github.io/2030-Tracker/souvenir.html';
+    const base=/^https?:/.test(location.protocol)?new URL('souvenir.html',location.href).href:'https://mishkat-sc.github.io/2030-Tracker/souvenir.html';
     const link=base+'?'+new URLSearchParams({n,c:cnt,l:st.lang,d:dt}).toString();$('#mdQr').innerHTML=qrSvg(link,'#0b2b4a');$('#mdQr').hidden=MOB;$('#mdScan').hidden=MOB;
     MD.querySelector('.s1').hidden=true;MD.querySelector('.s2').hidden=false;try{sesMark('medal')}catch(e){}};
   Promise.all([lg9,nu9,sa9].map(im=>im.complete?1:new Promise(r=>{im.onload=r;im.onerror=r;setTimeout(r,1500)}))).then(go)}
