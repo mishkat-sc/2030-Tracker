@@ -22,7 +22,10 @@ It opens the right version by itself:
 | `film_ar.mp4`, `film_en.mp4` | the short film for VIP visits, full HD (exhibit screen) |
 | `film_ar_m.mp4`, `film_en_m.mp4` | the same film, lighter (720p) so it starts quickly on phones |
 | `sw.js`, `offline.js`, `offline.json` | offline mode (see below) |
-| `bgm.mp3`, `music.mp3` | background music and film music |
+| `bgm.mp3`, `music.mp3` | background music, and the music of the old film (no longer loaded) |
+| `fonts/` | IBM Plex Sans Arabic, served from here instead of Google Fonts |
+| `tests/` | checks to run before an update: `node tests/run.js` |
+| `MAINTENANCE.md` | exhibit computer setup, visitor report code, updating, going back |
 | `souvenir.html` | the souvenir page a visitor opens from the QR code |
 
 ## Visitor data
