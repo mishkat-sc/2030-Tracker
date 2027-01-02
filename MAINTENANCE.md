@@ -9,7 +9,7 @@
 On the idle screen only, the page reloads itself when a new version is out, every 12 hours, or after a graphics failure. It does not reload during a visit, without internet, or in the page's own full screen.
 
 ## Visitor report on the device
-The code is not in the public files. Set it once on each device: open `screen.html#pin=YOURCODE` (4 digits or more). The address clears itself and only a one-way hash stays on that device. Then hold the logo for 2.5 seconds, or press Ctrl+Alt+M, and enter the code. Without a code the report stays closed.
+The code is not in the public files. Set it once on each device: open `screen.html#pin=YOURCODE` (4 digits). The address clears itself and only a one-way hash stays on that device. Then hold the logo for 2.5 seconds, or press Ctrl+Alt+M, and enter the code. Without a code the report stays closed.
 
 ## The address inside the QR code
 Visitors can no longer edit it. To change it on one device, open the page with `?setup` and use the field in the QR dialog.
