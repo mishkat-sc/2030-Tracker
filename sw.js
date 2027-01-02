@@ -7,7 +7,7 @@
    - Films: served in parts (Range) from the saved copy, so they play and seek offline.
    - Visitor log rows (POST to Google) are never touched: the page keeps unsent rows and sends them later. */
 const CACHE = 'mishkat-offline-v1';
-const SWV = 2; // bump to make browsers fetch this file as changed
+const SWV = 3; // bump to make browsers fetch this file as changed
 const BASE = new URL('./', self.location).href;
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const checked = new Set();
@@ -43,6 +43,8 @@ async function pageFirst(req) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
     const r = await fetch(req, { signal: ctl.signal, cache: 'no-cache' }); clearTimeout(t);
     if (r.ok) await c.put(key, r.clone());
+    // the host is up but answers with an error page (5xx, or a missing file while it updates): the saved copy is better
+    else { const hit = await c.match(key); if (hit) return hit; }
     return r;
   } catch (err) {
     const hit = await c.match(key);
@@ -58,6 +60,7 @@ async function codeFirst(req) {
     const ctl = new AbortController(), t = hit ? setTimeout(() => ctl.abort(), 6000) : 0;
     const r = await fetch(req, { signal: ctl.signal, cache: 'no-cache' }); clearTimeout(t);
     if (r.ok && r.status === 200) await c.put(key, r.clone());
+    else if (!r.ok && hit) return hit;
     return r;
   } catch (err) {
     if (hit) return hit;

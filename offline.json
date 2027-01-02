@@ -1,5 +1,5 @@
 {
-"v": "d0f4c417cad4",
+"v": "e1d206202b9b",
 "files": [
 "./",
 "bgm.mp3",
@@ -7,10 +7,17 @@
 "film_ar.mp4",
 "film_en.mp4",
 "index.html",
-"make_offline.py",
 "music.mp3",
 "offline.js",
 "screen.html",
+"fonts/LICENSE-IBM-Plex.txt",
+"fonts/plex-arabic-400.woff2",
+"fonts/plex-arabic-500.woff2",
+"fonts/plex-arabic-700.woff2",
+"fonts/plex-latin-400.woff2",
+"fonts/plex-latin-500.woff2",
+"fonts/plex-latin-700.woff2",
+"fonts/plex.css",
 "race/ar-55Roman.woff2",
 "race/ar-Bold.woff2",
 "race/card-rtl.jpg",
@@ -69,7 +76,5 @@
 "race/sun/js/world.js",
 "race/sun/vendor/three.js"
 ],
-"fonts": [
-"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap"
-]
+"fonts": []
 }

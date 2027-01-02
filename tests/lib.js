@@ -1,0 +1,11 @@
+// Test helper. Every outside address is blocked, and posts to script.google.com are caught here, so tests never reach the visitor Sheet.
+const {chromium,devices}=require(process.env.PLAYWRIGHT||'playwright');
+const B=(process.env.BASE||'http://localhost:8099/2030-Tracker/');
+async function start(o={}){const b=await chromium.launch({args:o.nogl?['--disable-3d-apis','--disable-gpu','--autoplay-policy=no-user-gesture-required','--js-flags=--expose-gc','--enable-precise-memory-info']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required','--js-flags=--expose-gc','--enable-precise-memory-info'],...(o.launch||{})});
+ const ctx=await b.newContext({viewport:o.vp||{width:1920,height:1080},hasTouch:o.touch!==false,...(o.ctx||{})});
+ const log={err:[],req:[],log:[],ext:[],fail:[]};
+ await ctx.route(u=>!/^(localhost|127)/.test(new URL(u).hostname)&&/^http/.test(u),r=>{const u=r.request().url();log.ext.push(r.request().method()+' '+u.slice(0,120));if(/script\.google/.test(u)){try{log.log.push(JSON.parse(r.request().postData()||'{}'))}catch(e){}return o.logFail?r.abort():r.fulfill({status:o.logStatus||200,body:'ok'})}return r.abort()});
+ if(o.fast)await ctx.addInitScript(f=>{const S=window.setTimeout;window.setTimeout=(fn,d,...a)=>S(fn,d===90000&&window.__F?window.__F:d,...a)},o.fast);const p=await ctx.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>log.err.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error')log.err.push('CON '+m.text().slice(0,200))});p.on('request',r=>log.req.push(r.url()));
+ return {b,ctx,p,log}}
+const vis=p=>p.evaluate(()=>[...document.querySelectorAll('button,a[href],[role=button],input,[tabindex]')].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width&&r.height&&c.visibility!=='hidden'&&+c.opacity>0&&e.checkVisibility()&&!e.closest('.pin')&&!e.matches('.region')}).map(e=>{const r=e.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return (e.id||e.className?.baseVal||e.className||e.tagName)+' | '+(e.textContent.trim().slice(0,30)||e.getAttribute('aria-label')||'NOLABEL')+' | '+Math.round(r.width)+'x'+Math.round(r.height)+(h&&(e===h||e.contains(h))?'':' COVERED')}));
+module.exports={start,vis,B,sleep:ms=>new Promise(r=>setTimeout(r,ms)),devices};

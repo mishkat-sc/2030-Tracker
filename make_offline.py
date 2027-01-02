@@ -2,7 +2,7 @@
 """Write offline.json: every file an exhibition screen needs to run with no internet.
 Usage: make_offline.py REPO_DIR [skip-glob ...]"""
 import fnmatch, json, os, sys, hashlib
-root = sys.argv[1]; skip = ['.git/*', '.github/*', '*.md', '.nojekyll', 'sw.js', 'offline.json', 'dashboard*', '*.v[0-9]*', '*/index.v*.html', '*.bak'] + sys.argv[2:]
+root = sys.argv[1]; skip = ['.git', '.git/*', '.github/*', '*.md', '.nojekyll', 'sw.js', 'offline.json', 'dashboard*', '*.v[0-9]*', '*/index.v*.html', '*.bak', '*.py', 'tests/*'] + sys.argv[2:]
 files, h = [], hashlib.sha1()
 for d, ds, fs in os.walk(root):
     ds.sort()
